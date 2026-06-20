@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOVE – My Everything ❤️</title>
+  <meta name="description" content="A dreamy interactive scrapbook and love letter. Celebrating every second of our journey together.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Custom Cursor with Trail -->
+  <div id="custom-cursor" class="custom-cursor"></div>
+  <div id="cursor-particles-container"></div>
+
+  <!-- Fullscreen Particle Effects Canvas (Hearts and Flower Petals) -->
+  <canvas id="effects-canvas"></canvas>
+
+  <!-- Preloader Screen -->
+  <div id="preloader" class="preloader-overlay">
+    <div class="preloader-content">
+      <div class="pulsing-heart-loader">
+        <svg viewBox="0 0 32 29.6" class="heart-svg">
+          <path d="M23.6,0c-3.4,0-6.3,2.7-7.6,5.6C14.7,2.7,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,9.4,9.5,11.9,16,21.2
+            c6.1-9.3,16-12.1,16-21.2C32,3.8,28.2,0,23.6,0z"/>
+        </svg>
+      </div>
+      <h2 class="loading-text">Love is loading...</h2>
+      <p class="loading-subtext">Preparing our sweet memories</p>
+    </div>
+  </div>
+
+  <!-- Landing Page (Password Gate & 3D Envelope) -->
+  <div id="landing-page" class="landing-container">
+    <div class="animated-bg-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="landing-content">
+      <h1 class="sr-only">Our Love Story - Interactive Envelope</h1>
+      
+      <!-- 3D Envelope Container -->
+      <div class="envelope-wrapper">
+        <div class="envelope" id="love-envelope">
+          <!-- Top Flap -->
+          <div class="envelope-flap"></div>
+          
+          <!-- The Letter Inside -->
+          <div class="envelope-paper">
+            <div class="paper-content">
+              <span class="paper-heart">❤️</span>
+              <p class="paper-title">For My Favorite Person</p>
+              <p class="paper-teaser">Open to read the full story of us...</p>
+            </div>
+          </div>
+          
+          <!-- Front Folds (Left, Right, Bottom) -->
+          <div class="envelope-left"></div>
+          <div class="envelope-right"></div>
+          <div class="envelope-bottom"></div>
+          
+          <!-- Wax Seal & Label -->
+          <div class="envelope-front-seal" id="envelope-seal">
+            <div class="wax-seal">
+              <span class="wax-heart">❤️</span>
+            </div>
+            <div class="envelope-label">
+              <span>LOVE – my everything ❤️</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Password Section -->
+      <div class="password-form-container">
+        <div class="password-box">
+          <input type="text" id="secret-word" class="password-input" placeholder="Enter the secret word" aria-label="Secret Word">
+          <p class="password-hint">Hint: The greatest feeling in the world (4 letters) 💌</p>
+          <button id="unlock-btn" class="unlock-btn">
+            <span>Unlock Love</span>
+            <svg viewBox="0 0 24 24" class="btn-heart-icon">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </button>
+          <p id="error-message" class="error-message" role="alert"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Website Content (Hidden initially) -->
+  <main id="main-content" class="main-layout hidden">
+    
+    <!-- Floating Action Buttons -->
+    <div class="floating-controls">
+      <!-- Dark/Light Theme Toggle -->
+      <button id="theme-toggle" class="floating-btn theme-btn" aria-label="Toggle Theme">
+        <svg viewBox="0 0 24 24" class="theme-icon sun-icon">
+          <circle cx="12" cy="12" r="5"/>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+        <svg viewBox="0 0 24 24" class="theme-icon moon-icon hidden">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+      </button>
+
+      <!-- Toggle Timeline Button -->
+      <button id="timeline-btn" class="floating-btn memories-btn" aria-label="Open Memories Timeline">
+        <span class="btn-text">🔄 Memories</span>
+      </button>
+    </div>
+
+    <!-- 1. Welcome Message Page (Full-screen hero card, moves to main flow) -->
+    <section id="welcome-section" class="welcome-screen active-section">
+      <div class="welcome-card glass-panel">
+        <div class="emoji-header animate-pulse">🥰</div>
+        
+        <div class="welcome-text-container" dir="rtl">
+          <h2 class="welcome-title font-serif">حبيبي وروحي وعمري ❤️</h2>
+          <p class="welcome-p font-arabic">أهلاً بكِ في عالمنا الصغير، هذا المكان صنعتُه بقلبي لكي يوثق كل لحظة جميلة عشناها معاً، وكل ذكرى حفرناها في قلوبنا. أنتِ لستِ فقط شريكة حياتي، بل أنتِ كل حياتي.</p>
+          <p class="welcome-quote font-handwritten">"وفي عينيكِ أرى وطناً، وفي حبكِ أجد سلامي..."</p>
+        </div>
+        
+        <button id="welcome-next-btn" class="btn-primary">
+          <span>اكتشفِ ذكرياتنا →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Content Sections Wrapper (Scrollable) -->
+    <div id="scroll-content" class="scroll-content hidden-opacity">
+      
+      <!-- 2. Relationship Counter Section -->
+      <section id="counter-section" class="scroll-section counter-section">
+        <div class="container">
+          <div class="section-header text-center">
+            <h2 class="section-title font-serif">Together Forever</h2>
+            <div class="ornament">✨ 🌸 ✨</div>
+          </div>
+
+          <div class="counter-display">
+            <div class="counter-grid">
+              <div class="counter-card glass-panel count-days">
+                <span class="counter-val" id="count-days">00</span>
+                <span class="counter-lbl">Days</span>
+              </div>
+              <div class="counter-card glass-panel count-hours">
+                <span class="counter-val" id="count-hours">00</span>
+                <span class="counter-lbl">Hours</span>
+              </div>
+              <div class="counter-card glass-panel count-minutes">
+                <span class="counter-val" id="count-minutes">00</span>
+                <span class="counter-lbl">Minutes</span>
+              </div>
+              <div class="counter-card glass-panel count-seconds">
+                <span class="counter-val" id="count-seconds">00</span>
+                <span class="counter-lbl">Seconds</span>
+              </div>
+            </div>
+
+            <div class="counter-footer">
+              <p class="counter-caption font-handwritten">"Every second with you lives in my heart ❤️"</p>
+              <button id="edit-date-btn" class="edit-date-btn" aria-label="Edit Anniversary Date">
+                <svg viewBox="0 0 24 24" class="edit-icon"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                <span>Edit Anniversary Date</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Romantic Sections / Polaroid Milestones -->
+      <section id="stories-section" class="scroll-section stories-section">
+        <div class="container">
+          <div class="section-header text-center">
+            <h2 class="section-title font-serif">Our Special Milestones</h2>
+            <p class="section-subtitle font-arabic">أهم المحطات واللحظات الفارقة في قصة حبنا</p>
+            <div class="ornament">💖</div>
+          </div>
+
+          <div class="milestones-grid">
+            <!-- 1. Our Beginning 💞 -->
+            <div class="milestone-card glass-panel scroll-reveal" data-accent="rose">
+              <div class="polaroid">
+                <div class="polaroid-img-wrapper">
+                  <img src="assets/images/beginning.png" alt="Our Beginning" class="polaroid-img" loading="lazy">
+                </div>
+                <div class="polaroid-caption" dir="rtl">
+                  <h3 class="polaroid-title font-serif">Our Beginning 💞</h3>
+                  <p class="polaroid-desc font-arabic">دي اول صوره تجمعنا سوا وقال اي من غير قصدك ها 😉</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. First "I Love You" ❤️ -->
+            <div class="milestone-card glass-panel scroll-reveal" data-accent="pink">
+              <div class="polaroid">
+                <div class="polaroid-img-wrapper">
+                  <img src="assets/images/love.jpeg" alt="First I Love You" class="polaroid-img" loading="lazy">
+                </div>
+                <div class="polaroid-caption" dir="rtl">
+                  <h3 class="polaroid-title font-serif">First "I Love You" ❤️</h3>
+                  <p class="polaroid-desc font-arabic">ده بقي من احسن ايام حياتي لانها مكنتش خروجه قرايب عادي زي اي مره دي كانت اول خروجه لينا بعد معترفتلك وكنت فرحان جدا لاننا فضفضنا كتير وحكينا كتير لاول مره سوا ❣️ </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. Favorite Memories 📸 -->
+            <div class="milestone-card glass-panel scroll-reveal" data-accent="cream">
+              <div class="polaroid">
+                <div class="polaroid-img-wrapper">
+                  <img src="assets/images/memories.jpeg" alt="Favorite Memories" class="polaroid-img" loading="lazy">
+                </div>
+                <div class="polaroid-caption" dir="rtl">
+                  <h3 class="polaroid-title font-serif">Favorite Memories 📸</h3>
+                  <p class="polaroid-desc font-arabic">دي بقي لما خلتيني اجيلك اسيوط مخصوص معملتهاش علشان حد دي ها بس كنت فرحان جدا لانك كنتي جميله اوي اليوم ده وكان يوم جميل اوييي💕</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4. Gifts 🎁 -->
+            <div class="milestone-card glass-panel scroll-reveal" data-accent="gold">
+              <div class="polaroid">
+                <div class="polaroid-img-wrapper">
+                  <img src="assets/images/gifts.jpeg" alt="Gifts We Shared" class="polaroid-img" loading="lazy">
+                </div>
+                <div class="polaroid-caption" dir="rtl">
+                  <h3 class="polaroid-title font-serif">Gifts 🎁</h3>
+                  <p class="polaroid-desc font-arabic">وهنا لما كنتي خايفه اوي لاني خليتي تمري بحجات انتي ملكيش ذنب فيها وكنت تعبانه جدا وخايفه ان حد يعرف وساعتها وعدتك اني عمري مهسيبك وهاجي اتقدملك</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 5. Places We Love 🌸 -->
+            <div class="milestone-card glass-panel scroll-reveal" data-accent="violet">
+              <div class="polaroid">
+                <div class="polaroid-img-wrapper">
+                  <img src="assets/images/places.jpeg" alt="Places We Love" class="polaroid-img" loading="lazy">
+                </div>
+                <div class="polaroid-caption" dir="rtl">
+                  <h3 class="polaroid-title font-serif">Places We Love 🌸</h3>
+                  <p class="polaroid-desc font-arabic">وهنا وفيت بوعدي وجيت فعلا واتقدمت لاجمل بنت شافتها عيني
+ ونزلنا نشوف الديكور اللي هنعملو ف الخطوبه ♥️</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6. Future Dreams ✨ -->
+            <div class="milestone-card glass-panel scroll-reveal" data-accent="rose-gold">
+              <div class="polaroid">
+                <div class="polaroid-img-wrapper">
+                  <img src="assets/images/dreams.jpeg" alt="Future Dreams" class="polaroid-img" loading="lazy">
+                </div>
+                <div class="polaroid-caption" dir="rtl">
+                  <h3 class="polaroid-title font-serif">Future Dreams ✨</h3>
+                  <p class="polaroid-desc font-arabic">وهنا احسن يوم ف حياتي كلها اليوم اللي اثبتنا فيه سوا اننا قد اي حاجه وخطبتك رسمي نظمي فهمي 
+وبقيتي ليا قدام كل الناس وانشاء الله نكمل طول العمر سوا يا مشمش ❣️</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- 5. Pre-written Love Message & Modal Letter Section -->
+      <section id="message-section" class="scroll-section message-section">
+        <div class="container">
+          <div class="message-card-wrapper glass-panel scroll-reveal">
+            <div class="message-header text-center">
+              <h2 class="section-title font-serif">A Special Love Note</h2>
+              <p class="section-subtitle font-arabic">رسالة خاصة لكِ من أعماق قلبي</p>
+              <div class="ornament">💌</div>
+            </div>
+
+            <div class="read-only-letter-card" dir="rtl">
+              <div class="letter-preview-content">
+                <p class="letter-preview-greeting font-serif">إلى من ملكت قلبي وعمري... ❤️</p>
+                <p class="letter-preview-body font-arabic">
+                 عارف إن بينا زعل وخلافات في الفترة اللي فاتت وعايز أقولك الأول إنك غالية عندي جدا وإن مهما حصل بينا عمري ما قدرت أبطل أفكر فيكي أو أهتم بيكي
+وأنا بكتبلك الرسالة دي حاسس إني محتاج أعتذرلك بجد على كل حاجة ضايقتك مني وعلى الطريقة اللي اتعاملت بيها في مواقف كتير
+أنا كمان محتاج أعترف إني في حاجات فهمتها غلط وحكمت عليها من وجهة نظري من غير ما أحاول أفهمك بالشكل الكافي وده خلاني أسيء الفهم وأتصرف بطريقة مكانتش صح وعلشان كده أنا آسف
+يمكن حصل بينا سوء تفاهم كتير وكل واحد فينا كان شايف الأمور من زاويته بس ده عمره ما غير مكانتك عندي ولا غير مشاعري ناحيتك
+                </p>
+                <p class="letter-preview-body font-arabic">
+                 نا مش حابب ندخل يوم مهم زي بكرة وإنتي شايلة مني حاجة في قلبك عشان كده حبيت أقولك إني مقدر زعلك ومقدر إن في حاجات كان المفروض أتعامل معاها بعقل أكتر واهتمام أكتر
+وبعيد عن أي حاجة بينا دلوقتي أنا عايزك تركزي في امتحاناتك وبس لأنك تعبتي وذاكرتي كتير واستحملتي ضغط كبير وأنا متأكد إن ربنا هيكرمك على تعبك
+ادخلي الامتحان وانتي واثقة في نفسك وخليكي هادية واعملي اللي عليكي وسيبي الباقي على ربنا وإن شاء الله هتفرحيني وتفرحي نفسك بالنتيجة اللي بتتمنيها
+أنا مؤمن بيكي وبقدراتك أكتر ما تتخيلي ومتاكد إنك قد أي امتحان وأي تحدي
+وربنا يوفقك ويكتبلك الخير كله ويحفظك ويجبر خاطرك ويحققلك كل اللي نفسك فيه
+وبغض النظر عن أي خلاف بينا فإنتي لسه من أغلى الناس على قلبي وبجد بتمنالك كل خير من كل قلبي ❣️❣️❣️❣️❣️❣️"
+                </p>
+                <p class="letter-preview-closing font-handwritten">حبيبكِ الأبدي 💞</p>
+              </div>
+              <div class="letter-editor-footer">
+                <button id="send-letter-btn" class="btn-primary">
+                  <span>❤️ Message ❤️</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="main-footer">
+        <div class="container text-center">
+          <p class="footer-note font-handwritten">Created with love for my one and only ❤️</p>
+          <p class="footer-copyright">&copy; 2026. Made with ❤️. All rights reserved.</p>
+        </div>
+      </footer>
+
+    </div>
+
+    <!-- Floating Sticky Music Player -->
+    <div id="music-player" class="music-player glass-panel">
+      <!-- Equalizer Visualizer -->
+      <div class="music-equalizer" id="equalizer">
+        <div class="eq-bar bar-1"></div>
+        <div class="eq-bar bar-2"></div>
+        <div class="eq-bar bar-3"></div>
+        <div class="eq-bar bar-4"></div>
+        <div class="eq-bar bar-5"></div>
+      </div>
+
+      <div class="player-main">
+        <!-- Circular Album Art Cover -->
+        <div class="album-art-container">
+          <img src="assets/images/love.png" alt="Album Cover" class="album-art" id="player-album-art">
+          <div class="player-play-pulse"></div>
+        </div>
+
+        <div class="player-info">
+          <span class="track-title font-serif" id="player-track-title">Romantic Melody</span>
+          <span class="track-artist" id="player-track-artist">Piano Solo</span>
+          <!-- Progress Bar -->
+          <div class="progress-container" id="player-progress-container">
+            <div class="progress-bar" id="player-progress-bar"></div>
+          </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="player-controls">
+          <button class="player-btn prev-btn" id="player-prev" aria-label="Previous Track">
+            <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+          </button>
+          <button class="player-btn play-btn" id="player-play-pause" aria-label="Play or Pause Track">
+            <svg viewBox="0 0 24 24" class="play-svg"><path d="M8 5v14l11-7z"/></svg>
+            <svg viewBox="0 0 24 24" class="pause-svg hidden"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+          </button>
+          <button class="player-btn next-btn" id="player-next" aria-label="Next Track">
+            <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hidden Audio Tag -->
+      <audio id="bg-audio" loop></audio>
+    </div>
+
+  </main>
+
+  <!-- Modals & Overlays -->
+
+  <!-- 1. Edit Anniversary Date Modal -->
+  <div id="date-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="date-modal-title">
+    <div class="modal-card glass-panel text-center">
+      <button class="modal-close" id="close-date-modal" aria-label="Close modal">&times;</button>
+      <h3 id="date-modal-title" class="modal-title font-serif">Set Our Special Date</h3>
+      <p class="modal-subtitle">Choose the anniversary date of our beautiful journey</p>
+      
+      <div class="date-picker-wrapper">
+        <input type="date" id="anniversary-date-input" class="anniversary-input">
+      </div>
+      
+      <button id="save-date-btn" class="btn-primary">
+        <span>Save Date 💖</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 2. Memories Vertical Timeline Modal -->
+  <div id="timeline-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="timeline-modal-title">
+    <div class="modal-card timeline-card-modal glass-panel">
+      <button class="modal-close" id="close-timeline-modal" aria-label="Close modal">&times;</button>
+      
+      <div class="modal-header text-center">
+        <h3 id="timeline-modal-title" class="modal-title font-serif">Our Love Timeline</h3>
+        <p class="modal-subtitle font-arabic">خطواتنا الجميلة منذ البداية وحتى اليوم</p>
+        <div class="ornament">✨ 💞 ✨</div>
+      </div>
+
+      <div class="timeline-container">
+        <!-- Line -->
+        <div class="timeline-line"></div>
+
+        <!-- Node 1 -->
+        <div class="timeline-node left">
+          <div class="node-badge">✨</div>
+          <div class="node-content glass-panel" dir="rtl">
+            <span class="node-date">22 نوفمبر 2023</span>
+            <h4 class="node-title font-serif">أول لقاء 🌸</h4>
+            <p class="node-text font-arabic">اللقاء الأول الذي التقت فيه عيوننا لأول مرة.. وارتجفت فيه القلوب فرحاً.</p>
+          </div>
+        </div>
+
+        <!-- Node 2 -->
+        <div class="timeline-node right">
+          <div class="node-badge">💬</div>
+          <div class="node-content glass-panel" dir="rtl">
+            <span class="node-date">10 ديسمبر 2023</span>
+            <h4 class="node-title font-serif">أول محادثة طويلة 📱</h4>
+            <p class="node-text font-arabic">بقينا نتحدث لساعات طويلة دون كلل أو ملل، واكتشفنا كم نحن متشابهان.</p>
+          </div>
+        </div>
+
+        <!-- Node 3 -->
+        <div class="timeline-node left">
+          <div class="node-badge">❤️</div>
+          <div class="node-content glass-panel" dir="rtl">
+            <span class="node-date">14 فبراير 2024</span>
+            <h4 class="node-title font-serif">كلمة "أحبكِ" الأولى 🌹</h4>
+            <p class="node-text font-arabic">اعتراف دافئ كسر صمت الليل، وبدأت معه أجمل حكاية حب في الكون.</p>
+          </div>
+        </div>
+
+        <!-- Node 4 -->
+        <div class="timeline-node right">
+          <div class="node-badge">✈️</div>
+          <div class="node-content glass-panel" dir="rtl">
+            <span class="node-date">18 أغسطس 2024</span>
+            <h4 class="node-title font-serif">أول رحلة معاً 📸</h4>
+            <p class="node-text font-arabic">سافرنا سوياً وصنعنا ذكريات لا تُنسى في كل شارع وزاوية زرناها.</p>
+          </div>
+        </div>
+
+        <!-- Node 5 -->
+        <div class="timeline-node left">
+          <div class="node-badge">💍</div>
+          <div class="node-content glass-panel" dir="rtl">
+            <span class="node-date">خطة المستقبل ✨</span>
+            <h4 class="node-title font-serif">الحلم الأبدي 🏡</h4>
+            <p class="node-text font-arabic">أن نقضي بقية حياتنا تحت سقف واحد مليء بالدفء والسلام والطمأنينة.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 3D Love Letter Modal (Displays the pre-written message from the code) -->
+  <div id="letter-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="letter-modal-title">
+    <div class="modal-card letter-display-modal">
+      <button class="modal-close" id="close-letter-modal" aria-label="Close modal">&times;</button>
+      
+      <div class="paper-letter-container">
+        <div class="letter-envelope-back"></div>
+        
+        <div class="letter-sheet" id="letter-sheet-view">
+          <div class="letter-sheet-content" dir="rtl">
+            <div class="letter-decor">🌹</div>
+            <h3 id="letter-modal-title" class="font-serif text-center">إلى نبض قلبي وعمري... ❤️</h3>
+            <div class="letter-text font-arabic" id="letter-text-rendered"></div>
+            <p class="letter-sign font-handwritten" id="letter-signature-rendered" style="opacity: 0; transition: opacity 1s ease;">حبيبكِ المخلص للأبد 💞</p>
+          </div>
+        </div>
+        
+        <div class="letter-envelope-front"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Scripts -->
+  <script src="app.js"></script>
+</body>
+</html>
